@@ -1,0 +1,202 @@
+
+const user = require('../models/userModel');
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
+
+const registerUser = async (req, res) => {
+    try {
+        const { fullName, email, password, phoneNumber, role } = req.body;
+
+        if (!fullName || !email || !password || !phoneNumber || !role) {
+            return res.status(400).json({
+                message: "Please fill all the fields",
+                success: false
+            });
+        }
+
+        const existingUser = await user.findOne({ email });
+
+        if (existingUser) {
+            return res.status(400).json({
+                message: "User already exists",
+                success: false
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        await user.create({
+            fullName,
+            email,
+            password: hashedPassword,
+            phoneNumber,
+            role
+        });
+
+        return res.status(201).json({
+            message: "User registered successfully",
+            success: true
+        });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
+    }
+};
+
+const loginUser = async (req, res) => {
+    try {
+        const { email, password, role } = req.body;
+
+        if (!email || !password || !role) {
+            return res.status(400).json({
+                message: "Please fill all the fields",
+                success: false
+            });
+        }
+
+        const existingUser = await user.findOne({ email });
+
+        if (!existingUser) {
+            return res.status(400).json({
+                message: "User does not exist",
+                success: false
+            });
+        }
+
+        const isPasswordMatch = await bcrypt.compare(
+            password,
+            existingUser.password
+        );
+
+        if (!isPasswordMatch) {
+            return res.status(400).json({
+                message: "Invalid credentials",
+                success: false
+            });
+        }
+
+        if (role !== existingUser.role) {
+            return res.status(400).json({
+                message: "Invalid role",
+                success: false
+            });
+        }
+
+        const User = {
+            _id: existingUser._id,
+            fullName: existingUser.fullName,
+            email: existingUser.email,
+            phoneNumber: existingUser.phoneNumber,
+            role: existingUser.role,
+            profile: existingUser.profile
+        };
+
+        const tokenData = {
+            userId: existingUser._id
+        };
+
+        const token = jwt.sign(
+            tokenData,
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
+        );
+
+        return res.status(200).cookie('token', token, {
+            httpOnly: true,
+            maxAge: 24 * 60 * 60 * 1000,
+            sameSite: 'strict'
+        }).json({
+            message: `User logged in successfully ${User.fullName}`,
+            User,
+            success: true
+        });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
+    }
+};
+
+const logout = async (req, res) => {
+    try {
+        return res.status(200).clearCookie('token').json({
+            message: "User logged out successfully",
+            success: true
+        });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
+    }
+};
+
+
+const updateProfile = async (req, res) => {
+    try {
+        const { fullName, email, phoneNumber, bio, skills } = req.body;
+
+        const userId = req.id;
+
+        const User = await user.findById(userId);
+
+        if (!User) {
+            return res.status(404).json({
+                message: "User does not exist",
+                success: false
+            });
+        }
+
+        if (fullName) {
+            User.fullName = fullName;
+        }
+
+        if (email) {
+            User.email = email;
+        }
+
+        if (phoneNumber) {
+            User.phoneNumber = phoneNumber;
+        }
+
+        if (!User.profile) {
+            User.profile = {};
+        }
+
+        if (bio) {
+            User.profile.bio = bio;
+        }
+
+        if (skills) {
+            const skillsArray = skills.split(',').map(skill => skill.trim());
+            User.profile.skills = skillsArray;
+        }
+
+        await User.save();
+
+        return res.status(200).json({
+            message: "Profile updated successfully",
+            User: User,
+            success: true
+        });
+
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            message: "Internal server error",
+            success: false
+        });
+    }
+};
+module.exports={
+    registerUser,
+    loginUser,
+    logout,
+    updateProfile   
+}
