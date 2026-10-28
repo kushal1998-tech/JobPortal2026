@@ -4,7 +4,9 @@ const cookieParser=require('cookie-parser');
 const cors=require('cors');
 const mongoose=require('mongoose');
 const dotenv=require('dotenv');
+const userRoutes = require('./routes/userRoutes');
 const app=express();
+
 const port=3000;
 dotenv.config({});
 
@@ -27,6 +29,9 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 }).catch((err)=>{
     console.log("Error connecting to MongoDB:", err);
 });
+
+//api
+app.use('/userApi', userRoutes);
 
 
 app.listen(port,()=>{
