@@ -1,7 +1,7 @@
 const mongoose=require('mongoose');
 
 const companySchema=new mongoose.Schema({
-    name:{
+    companyName:{
         type:String,
         required:true
     },
@@ -12,7 +12,8 @@ const companySchema=new mongoose.Schema({
     location:{type:String},
     website:{type:String},
     logo:{type:String},
-    jobs:[{type:mongoose.Schema.Types.ObjectId,ref:'job'}]
+    userId:{type:mongoose.Schema.Types.ObjectId,ref:'user'},
+   
 },
 {timestamps:true})
 
