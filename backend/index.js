@@ -5,6 +5,7 @@ const cors=require('cors');
 const mongoose=require('mongoose');
 const dotenv=require('dotenv');
 const userRoutes = require('./routes/userRoutes');
+const companyRoutes=require('./routes/companyRoutes');
 const app=express();
 
 const port=3000;
@@ -32,7 +33,7 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
 
 //api
 app.use('/userApi', userRoutes);
-
+app.use('/companyApi', companyRoutes);
 
 app.listen(port,()=>{
     console.log(`Server is running on port ${port}`)
