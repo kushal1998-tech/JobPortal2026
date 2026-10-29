@@ -18,6 +18,7 @@ const jobSchema=new mongoose.Schema({
 
     position:{type:Number},
     jobType:{type:String},
+    experience:{type:String},
 
     company:{type:mongoose.Schema.Types.ObjectId,ref:'company',required:true},
     createdBy:{type:mongoose.Schema.Types.ObjectId,ref:'user',required:true },
