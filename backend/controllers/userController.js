@@ -3,8 +3,13 @@ const user = require('../models/userModel');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
+
 const registerUser = async (req, res) => {
     try {
+         console.log("Register API Triggered");
+        console.log("Request Body:", req.body);
+        console.log("Request File:", req.file);
+
         const { fullName, email, password, phoneNumber, role } = req.body;
 
         if (!fullName || !email || !password || !phoneNumber || !role) {
@@ -25,7 +30,7 @@ const registerUser = async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        await user.create({
+        const newUser = await user.create({
             fullName,
             email,
             password: hashedPassword,
@@ -35,10 +40,13 @@ const registerUser = async (req, res) => {
 
         return res.status(201).json({
             message: "User registered successfully",
-            success: true
+            success: true,
+            user: newUser
         });
+
     } catch (err) {
-        console.log(err);
+        console.log("Register Error:", err);
+
         return res.status(500).json({
             message: "Internal server error",
             success: false
