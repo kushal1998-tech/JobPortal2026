@@ -1,13 +1,15 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link  } from "react-router-dom";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { AvatarImage } from "../ui/avatar";
 import { LogOut, User2Icon } from "lucide-react";
+import { useSelector } from "react-redux";
 
 const Navbar = () => {
-    const user=false;
+    const {user}=useSelector(store =>store.auth)
+
     return (
         <div className="bg-white">
             <div className="flex items-center justify-between mx-auto max-w-7xl h-16">
@@ -20,9 +22,10 @@ const Navbar = () => {
 
                 <div className="flex items-center gap-10">
                     <ul className="flex items-center gap-5">
-                        <li>Home</li>
-                        <li>Jobs</li>
-                        <li>Browser</li>
+                        <li><Link to='/'>Home</Link></li>
+                         <li><Link to='/jobs'>Jobs</Link></li>
+                          <li><Link to='/browse'>browse</Link></li>
+                    
                     </ul>
                     {
                         !user ? ( 
@@ -66,13 +69,13 @@ kushal
             <div className="flex w-fit items-center gap-2 cursor-pointer">
 
 <User2Icon/>
-<Button variant="link"> View Profile</Button>
+<Button variant="link"><Link to='/profile'>  View Profile</Link> </Button>
             </div>
 
             <div className="flex w-fit items-center gap-2 cursor-pointer">
                 <LogOut/>
 
-<Button varient='link'> Logout</Button>
+<Button varient='link'><Link to='/logout'> Logout</Link> </Button>
             </div>
 
         </div>
