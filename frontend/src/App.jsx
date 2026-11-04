@@ -1,15 +1,52 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import './App.css'
+import Navbar from './components/shared/Navbar'
+import Login from './components/authentications/Login'
+import Signup from './components/authentications/Signup'
+import Home from './components/Home'
+import Jobs from './components/Jobs'
+import Browse from './components/Browse'
+import Profile from './components/Profile'
+import JobDescription from './components/JobDescription'
+
+
+const appRouter=createBrowserRouter([
+  {
+    path:"/",
+    element:<Home/>
+
+  },
+  { path:"/login",
+    element:<Login/>
+  },
+  {path:"/signup",
+    element:<Signup/>
+  },
+  {
+    path:"/jobs",
+    element:<Jobs/>
+  },
+  {
+path:"/jobDescription/:id",
+element:<JobDescription/>
+  },
+   {
+    path:"/browse",
+    element:<Browse/>
+  },
+   {
+    path:"/profile",
+    element:<Profile/>
+  }
+])
 function App() {
-  const [count, setCount] = useState(0)
+
+  
 
   return (
     <>
-     <h1>lets build job portal</h1>
+  <RouterProvider router={appRouter}/>
     </>
   )
 }
