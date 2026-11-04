@@ -118,7 +118,7 @@ const loginUser = async (req, res) => {
             sameSite: 'strict'
         }).json({
             message: `User logged in successfully ${User.fullName}`,
-            User,
+           user: User,
             success: true
         });
     } catch (err) {
@@ -151,6 +151,7 @@ const updateProfile = async (req, res) => {
         const { fullName, email, phoneNumber, bio, skills } = req.body;
 
         const userId = req.id;
+        const file=req.file;
 
         const User = await user.findById(userId);
 
@@ -185,12 +186,17 @@ const updateProfile = async (req, res) => {
             const skillsArray = skills.split(',').map(skill => skill.trim());
             User.profile.skills = skillsArray;
         }
+       
+            if (file) {
+    console.log("File received:", file.originalname);
+
+        }
 
         await User.save();
 
         return res.status(200).json({
             message: "Profile updated successfully",
-            User: User,
+            user: User,
             success: true
         });
 
