@@ -1,5 +1,4 @@
 
-
 import React, { useState } from 'react'
 import Navbar from '../shared/Navbar'
 import { Label } from '../ui/label'
@@ -10,6 +9,9 @@ import axios from 'axios'
 import { Link, useNavigate } from 'react-router-dom'
 import Api_User_End_Point from '../../utils/constant'
 import { toast } from 'sonner'
+import { useDispatch, useSelector } from 'react-redux'
+import { setLoading } from '../../reduxsetup/authSlice'
+import { Loader2 } from 'lucide-react'
 
 const Signup = () => {
 
@@ -22,7 +24,10 @@ const Signup = () => {
         file: ""
     })
 
-    const navigate = useNavigate();
+    const { loading } = useSelector((state) => state.auth)
+    const dispatch = useDispatch()
+
+    const navigate = useNavigate()
 
     const changeEventHandler = (e) => {
         setInput({ ...input, [e.target.name]: e.target.value })
@@ -33,7 +38,7 @@ const Signup = () => {
     }
 
     const submitHandler = async (e) => {
-        e.preventDefault();
+        e.preventDefault()
 
         const formData = new FormData()
 
@@ -47,25 +52,39 @@ const Signup = () => {
             formData.append("file", input.file)
         }
 
-       try {
-    const res = await axios.post(`${Api_User_End_Point}/register`, formData, {
-        withCredentials: true
-    })
+        dispatch(setLoading(true))
 
-    console.log("Backend Response:", res.data)
+        try {
+            console.log("Signup request sending...")
 
-    if (res.data.success) {
-        toast.success(res.data.message)
-        navigate("/login")
-    }
-    else {
-        toast.error(res.data.message)
-    }
-}
-catch (err) {
-    console.log("Frontend Error:", err)
-    toast.error(err.response?.data?.message || "Something went wrong")
-}
+            const res = await axios.post(
+                `${Api_User_End_Point}/register`,
+                formData,
+                {
+                    withCredentials: true
+                }
+            )
+
+            console.log("Backend response:", res.data)
+
+            if (res.data.success) {
+                toast.success(res.data.message)
+                navigate("/login")
+            } else {
+                toast.error(res.data.message)
+            }
+
+        } catch (err) {
+            console.log("Signup error:", err)
+            console.log("Backend error:", err.response?.data)
+
+            toast.error(
+                err.response?.data?.message || "Something went wrong"
+            )
+        }
+        finally {
+            dispatch(setLoading(false))
+        }
     }
 
     return (
@@ -87,6 +106,7 @@ catch (err) {
                             name="fullName"
                             onChange={changeEventHandler}
                             placeholder='Kushal'
+                            required
                         />
                     </div>
 
@@ -98,6 +118,7 @@ catch (err) {
                             name="email"
                             onChange={changeEventHandler}
                             placeholder='@gmail.com'
+                            required
                         />
                     </div>
 
@@ -109,6 +130,7 @@ catch (err) {
                             name="phoneNumber"
                             onChange={changeEventHandler}
                             placeholder='000000000'
+                            required
                         />
                     </div>
 
@@ -120,6 +142,7 @@ catch (err) {
                             name="password"
                             onChange={changeEventHandler}
                             placeholder='*********'
+                            required
                         />
                     </div>
 
@@ -134,6 +157,7 @@ catch (err) {
                                     value="student"
                                     checked={input.role === 'student'}
                                     onChange={changeEventHandler}
+                                    required
                                 />
                                 <Label>Student</Label>
                             </div>
@@ -163,9 +187,17 @@ catch (err) {
 
                     </div>
 
-                    <Button className='bg-[#22ab774a] w-full my-4' type="submit">
-                        Submit
-                    </Button>
+                    {
+                        loading ?
+                            <Button className='w-full my-4' disabled>
+                                <Loader2 className='mr-2 h-4 w-4 animate-spin' />
+                                Please wait ...
+                            </Button>
+                            :
+                            <Button className='bg-[#22ab774a] w-full my-4' type="submit">
+                                Submit
+                            </Button>
+                    }
 
                     <span>
                         Already have an account?{" "}
@@ -181,3 +213,4 @@ catch (err) {
 }
 
 export default Signup
+
