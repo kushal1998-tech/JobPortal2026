@@ -1,6 +1,5 @@
 
-
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Navbar from './shared/Navbar'
 import { Avatar, AvatarImage } from './ui/avatar'
 import { Button } from './ui/button'
@@ -9,12 +8,33 @@ import { Badge } from './ui/badge'
 import { Label } from './ui/label'
 import AppliedJobs from './AppliedJobs'
 import UpdateProfilePage from './UpdateProfilePage'
+import { useSelector } from 'react-redux'
 
-const skills = ["javaScript", "nodejs", "expressJs", "React"]
- const isResume = true
 const Profile = () => {
 
-   const [open,setOpen]=useState(false)
+    const [open, setOpen] = useState(false)
+
+    const { user } = useSelector(store => store.auth)
+
+    // Resume data
+    const resumeUrl = user?.profile?.resume
+
+    const resumeName =
+        user?.profile?.resumeOriginalName ||
+        user?.profile?.originalResumeName ||
+        'Resume'
+
+    // Check user and profile data
+    useEffect(() => {
+        console.log("Complete User Data:", user)
+        console.log("Profile Data:", user?.profile)
+        console.log("Resume URL:", resumeUrl)
+        console.log("Resume Name:", resumeName)
+
+        console.log("Resume Uploaded:", !!resumeUrl)
+        console.log("Resume Name Available:", resumeName !== 'Resume')
+
+    }, [user])
 
     return (
         <div>
@@ -29,78 +49,115 @@ const Profile = () => {
                     </Avatar>
 
                     <div>
-                        <h1 className='font-medium text-xl'>FullName</h1>
+                        <h1 className='font-medium text-xl'>
+                            {user?.fullName}
+                        </h1>
+
                         <p className='text-gray-500'>
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, facere.
+                            {user?.profile?.bio || 'No bio added'}
                         </p>
                     </div>
 
                 </div>
 
-                <Button onClick={ ()=>setOpen(true)} className='text-right' variant='outline'>
+                <Button
+                    onClick={() => setOpen(true)}
+                    className='text-right'
+                    variant='outline'
+                >
                     <Pen />
                 </Button>
 
             </div>
 
-            <div className='my-5'>
+            <div className='max-w-7xl mx-auto my-5'>
 
                 <div className='flex items-center gap-4 my-2'>
                     <Mail />
-                    <span>kush@gmail.com</span>
+                    <span>{user?.email}</span>
                 </div>
 
                 <div className='flex items-center gap-4 my-2'>
                     <Contact />
-                    <span>09876555443</span>
+                    <span>{user?.phoneNumber}</span>
                 </div>
 
             </div>
 
-            <div className='my-5'>
-                <h1 className='font-bold text-lg'>Skills</h1>
+            {/* Skills Section */}
 
-                <div className='flex items-center gap-1'>
+            <div className='max-w-7xl mx-auto my-5'>
+
+                <h1 className='font-bold text-lg mb-3'>
+                    Skills
+                </h1>
+
+                <div className='flex items-center flex-wrap gap-2 border border-gray-200 rounded-lg p-4 min-h-14'>
+
                     {
-                        skills.length !== 0 ?
-                            skills.map((item, index) => (
-                                <Badge key={index} className='mx-1'>
+                        user?.profile?.skills &&
+                        user?.profile?.skills.length !== 0 ?
+
+                            user?.profile?.skills.map((item, index) => (
+                                <Badge key={index} className='px-3 py-1'>
                                     {item}
                                 </Badge>
                             ))
+
                             :
-                            <span>NA</span>
+
+                            <span className='text-gray-500'>NA</span>
                     }
+
                 </div>
 
             </div>
 
-            <div className='grid w-full max-w-sm items-center gap-1.5'>
-                <Label className='text-md font-bold'>Resume</Label>
+            {/* Resume Section */}
 
-                {
-                    isResume ?
-                        <a
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            href='https://kushal'
-                            className='text-blue-500'
-                        >
-                            View Resume
-                        </a>
-                        :
-                        <span>NA</span>
-                }
+            <div className='max-w-7xl mx-auto my-5'>
+
+                <div className='grid w-full max-w-sm items-center gap-1.5'>
+
+                    <Label className='text-md font-bold'>
+                        Resume
+                    </Label>
+
+                    {
+                        resumeUrl ?
+
+                            <a
+                                href={resumeUrl}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                className='text-blue-500 underline'
+                            >
+                                {resumeName !== 'Resume' ? resumeName : 'View Resume'}
+                            </a>
+
+                            :
+
+                            <span>NA</span>
+                    }
+
+                </div>
 
             </div>
 
             <div className='max-w-4xl mx-auto bg-white rounded-2xl'>
-                <h1 className='font-bold text-lg my-5'>Applied Jobs</h1>
+
+                <h1 className='font-bold text-lg my-5'>
+                    Applied Jobs
+                </h1>
 
                 <AppliedJobs />
 
             </div>
-            <UpdateProfilePage open={open} setOpen={setOpen}/>
+
+            <UpdateProfilePage
+                open={open}
+                setOpen={setOpen}
+            />
 
         </div>
     )

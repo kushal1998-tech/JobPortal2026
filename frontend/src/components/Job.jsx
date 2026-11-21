@@ -6,10 +6,19 @@ import { Avatar, AvatarImage } from './ui/avatar'
 import { Badge } from './ui/badge'
 import { useNavigate } from 'react-router-dom'
 
-const Job = () => {
+const Job = ({job}) => {
 
     const navigate = useNavigate();
-    const jobId = "uyyttrreddff"
+
+    const dayFunction=(mongodbTime)=>{
+        const createdAt=new Date(mongodbTime)
+        const currentDate=new Date()
+        const timeDifference=currentDate.getTime()-createdAt.getTime()
+        const daysDifference=Math.floor(timeDifference/(1000*60*60*24))
+        return daysDifference
+    }
+   
+    
 
     return (
         <div className='p-5 rounded-md shadow-xl bg-white border border-gray-100'>
@@ -17,7 +26,7 @@ const Job = () => {
             <div className='flex items-center justify-between'>
 
                 <span className='text-sm text-gray-500'>
-                    2 Days Ago
+                    {dayFunction(job?.createdAt)} Days Ago
                 </span>
 
                 <Button className='p-2' variant='outline' size='icon'>
@@ -34,11 +43,11 @@ const Job = () => {
 
                 <div>
                     <h1 className='font-medium text-lg'>
-                        Company Name
+                        {job?.company?.companyName || 'Company Name'}
                     </h1>
 
                     <p className='text-sm text-gray-500'>
-                        India
+                        {job?.company?.location || job?.location || 'Location'}
                     </p>
                 </div>
 
@@ -47,28 +56,28 @@ const Job = () => {
             <div className='flex items-center gap-2 mt-4'>
                 <h1 className='font-medium text-lg'>Title</h1>
                 <p className='text-sm text-gray-600'>
-                    Lorem ipsum dolor sit amet.
+                    {job?.title || 'Job Title'}
                 </p>
             </div>
 
             <div>
                 <Badge className='text-[#1d89cbac]' variant='ghost'>
-                    12 position
+                    {job?.positions || 12} positions
                 </Badge>
 
                 <Badge className='text-[#a41387ac]' variant='ghost'>
-                    Part Time
+                    {job?.jobType || 'Part Time'}       
                 </Badge>
 
                 <Badge className='text-[#13bb4eac]' variant='ghost'>
-                    20LPA
+                    {job?.salary || '20LPA'}
                 </Badge>
             </div>
 
             <div className='flex items-center gap-4 mt-4'>
 
                 <Button
-                    onClick={() => navigate(`/jobDescription/${jobId}`)}
+                    onClick={() => navigate(`/jobDescription/${job?._id}`)}
                     variant='outline'
                 >
                     Details

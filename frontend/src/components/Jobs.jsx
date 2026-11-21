@@ -3,9 +3,10 @@ import Navbar from './shared/Navbar'
 import FilterCard from './FilterCard'
 import JobsCard from './JobsCard'
 import Job from './Job'
+import { useSelector } from 'react-redux'
 
 const Jobs = () => {
-    const jobArr = [1, 2, 3, 4, 5, 6, 7]
+   const { jobs = [] } = useSelector(store => store.job)
     return (
         <div>
             <Navbar />
@@ -16,13 +17,13 @@ const Jobs = () => {
 
                     </div>
                     {
-                        jobArr.length <= 0 ? <span>Job Not Found </span> : (
+                        jobs.length <= 0 ? <span>Job Not Found </span> : (
                             <div className='flex-1 h-[88vh] overflow-y-auto pb-5'>
                                 <div className='grid grid-cols-3 gap-4'>
 
                                     {
-                                        jobArr.map((item, index) => (
-                                            <div> <Job /> </div>
+                                        jobs.map((job) => (
+                                            <div key={job._id}> <Job job={job}   /> </div>
                                         ))
                                     }
                                 </div>

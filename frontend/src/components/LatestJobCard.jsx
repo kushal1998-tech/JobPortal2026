@@ -1,24 +1,47 @@
+
 import React from 'react'
 import { Badge } from './ui/badge'
 
-const LatestJobCard = () => {
+const LatestJobCard = ({ job }) => {
   return (
-    <div className='p-5 rounded-md shadow-2xl bg-blue border border-gray-200 cursor-pointer '>
+    <div className='p-5 rounded-md shadow-2xl bg-white border border-gray-200 cursor-pointer'>
 
-<div >
-    <h1 className='font-medium text-lg '>CompanyName</h1>
-    <p className='text-sm text-gray-600'>India</p>
-</div>
+      <div>
+        <h1 className='font-medium text-lg'>
+          {job?.company?.companyName || 'Company Name'}
+        </h1>
 
-<div>
-    <h1 className='font-medium text-lg '>Job Title</h1>
-    <p className='text-sm text-gray-600'>Lorem ipsum dolor sit amet.</p>
-</div>
-<div className='flex items-center gap-2 mt-4'>
-<Badge className={'text-[#1d89cbac]'}variant='ghost'>12 position</Badge>
-<Badge className={'text-[#a41387ac]' }variant='ghost'>Part Time </Badge>
-<Badge className={'text-[#13bb4eac]'} variant='ghost'>20LPA</Badge>
-</div>
+        <p className='text-sm text-gray-600'>
+          {job?.company?.location || job?.location || 'Location'}
+        </p>
+      </div>
+
+      <div className='mt-3'>
+        <h1 className='font-medium text-lg'>
+          {job?.title || 'Job Title'}
+        </h1>
+
+        <p className='text-sm text-gray-600'>
+          {job?.description || 'Job Description'}
+        </p>
+      </div>
+
+      <div className='flex items-center gap-2 mt-4 flex-wrap'>
+
+        <Badge className='text-[#1d89cbac]' variant='ghost'>
+          {job?.position} Positions
+        </Badge>
+
+        <Badge className='text-[#a41387ac]' variant='ghost'>
+          {job?.jobType}
+        </Badge>
+
+        <Badge className='text-[#13bb4eac]' variant='ghost'>
+          {job?.salary || 'Salary not specified'}
+        </Badge>
+
+      </div>
+
     </div>
   )
 }
