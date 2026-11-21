@@ -1,10 +1,17 @@
 const company=require('../models/CompanyModel');
+const { cloudinary_js_config } = require('../utils/cloudinary');
+const { getDataUri } = require('../utils/dataURI');
+
+require('../utils/cloudinary');
+const cloudinary = require('../utils/cloudinary')
 
 
 const registerCompany=async(req,res)=>{
     try{
 
         const {companyName}=req.body;
+
+        console.log("Company Name:", companyName);
         if(!companyName){
             return res.status(400).json({
                 message:"Please fill all the fields",
@@ -41,38 +48,41 @@ const registerCompany=async(req,res)=>{
     }
 }
 
-const getAllCompanies=async(req,res)=>{
-    try{
+const getAllCompanies = async (req, res) => {
+    try {
 
-        const userId=req.id;
-        console.log("UserId:",userId);
+        const userId = req.id;
+        console.log("UserId:", userId);
 
-        const componies = await company.find({userId:userId});
+        const companies = await company.find({ userId: userId });
 
-        console.log("Companies:",componies);
+        // Correct variable name
+        console.log("Companies:", companies);
 
-        if(componies.length === 0){
+        if (companies.length === 0) {
             return res.status(404).json({
-                message:"companies not found...",
-                success:false
-            })
+                message: "Companies not found...",
+                success: false
+            });
         }
 
         return res.status(200).json({
-            message:"Companies found successfully",
-            componies,
-            success:true
-        })
-    }
-    
-    catch(error){
+            message: "Companies found successfully",
+            companies,
+            success: true
+        });
+
+    } catch (error) {
+
         console.log(error);
+
         return res.status(500).json({
-            message:"Internal server error",
-            success:false
-        })
+            message: "Internal server error",
+            success: false
+        });
     }
-}
+};
+
 
 
 const getCompany=async(req,res)=>{
@@ -90,7 +100,7 @@ const getCompany=async(req,res)=>{
 
         return res.status(200).json({
             message:"Company found successfully",
-            Company,
+           company: Company,
             success:true
         })
 
@@ -106,14 +116,20 @@ const updateCompany=async(req,res)=>{
     try{
 
 const {companyName,description,location,website}=req.body;
-console.log("Request body:", req.body);
+
 const file =req.file;
+
+//cloudinary 
+const fileUri=getDataUri(file)
+const cloudResponse=await cloudinary.uploader.upload(fileUri.content)
+const logo=cloudResponse.secure_url
 
 const updatedCompanyData={
     companyName,
     description,
     location,
     website,
+    logo,
   //  logo: file ? file.path : undefined
 }
 
@@ -130,7 +146,7 @@ if(!Company){
 
 return res.status(200).json({
     message:"company updated Successfully.",
-    Company,
+    company:Company,
     success:true    
 })
 
