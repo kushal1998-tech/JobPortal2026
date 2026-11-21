@@ -11,6 +11,7 @@ route.post('/register', singleUpload, userController.registerUser)
 route.post('/login',userController.loginUser)
 
 route.post("/update" ,isAuthenticated, singleUpload,userController.updateProfile)
+route.get('/logout',userController.logout)
 
 
 
