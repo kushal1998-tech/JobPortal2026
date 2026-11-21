@@ -62,7 +62,7 @@ const getAllJobs=async(req,res)=>{
             ]
         };
 
-       const jobs=await Job.findOne(query).populate('company').populate('createdBy');
+       const jobs=await Job.find(query).populate('company').populate('createdBy');
         if(!jobs){
             return res.status(404).json({
                 message:"Jobs not found",
@@ -83,19 +83,30 @@ const getAllJobs=async(req,res)=>{
 const getJob=async(req,res)=>{
 
     try{
-const jobId=req.params.id;
-const job=await Job.findById(jobId).populate('company').populate('createdBy');
-if(!job){
-    return res.status(404).json({
-        message:"Job not found",
-        success:false
-    })
-}
+        const jobId=req.params.id;
 
-return res.status(200).json({message:"Job found successfully",
-job:job,
-success:true
-})
+        const job=await Job.findById(jobId)
+        .populate('company')
+        .populate('createdBy')
+        .populate({
+            path:'applications',
+            populate:{
+                path:'applicant'
+            }
+        });
+
+        if(!job){
+            return res.status(404).json({
+                message:"Job not found",
+                success:false
+            })
+        }
+
+        return res.status(200).json({
+            message:"Job found successfully",
+            job:job,
+            success:true
+        })
     }
     catch(err){
         console.log(err)

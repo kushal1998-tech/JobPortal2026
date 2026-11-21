@@ -2,13 +2,15 @@
 const user = require('../models/userModel');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const  {getDataUri } = require('../utils/dataURI');
+require('../utils/cloudinary');
+const cloudinary = require('../utils/cloudinary')
+
 
 
 const registerUser = async (req, res) => {
     try {
-         console.log("Register API Triggered");
-        console.log("Request Body:", req.body);
-        console.log("Request File:", req.file);
+        
 
         const { fullName, email, password, phoneNumber, role } = req.body;
 
@@ -18,6 +20,14 @@ const registerUser = async (req, res) => {
                 success: false
             });
         }
+
+        const file=req.file;
+
+        const fileUri=getDataUri(file); 
+        const cloudResponse=await cloudinary.uploader.upload(fileUri.content,{
+            resource_type:"auto"
+        })
+        console.log("Cloudinary Response:", cloudResponse); 
 
         const existingUser = await user.findOne({ email });
 
@@ -35,7 +45,12 @@ const registerUser = async (req, res) => {
             email,
             password: hashedPassword,
             phoneNumber,
-            role
+            role,
+            profile:{
+                profilePicture:cloudResponse.secure_url
+                
+            }
+
         });
 
         return res.status(201).json({
@@ -146,12 +161,13 @@ const logout = async (req, res) => {
 };
 
 
+
 const updateProfile = async (req, res) => {
     try {
         const { fullName, email, phoneNumber, bio, skills } = req.body;
 
         const userId = req.id;
-        const file=req.file;
+        const file = req.file;
 
         const User = await user.findById(userId);
 
@@ -186,10 +202,19 @@ const updateProfile = async (req, res) => {
             const skillsArray = skills.split(',').map(skill => skill.trim());
             User.profile.skills = skillsArray;
         }
-       
-            if (file) {
-    console.log("File received:", file.originalname);
 
+        if (file) {
+            const fileUri = getDataUri(file);
+            console.log("File URI:", fileUri);
+
+            const cloudResponse = await cloudinary.uploader.upload(fileUri.content, {
+                resource_type: "auto"
+            });
+
+            console.log("Cloudinary Response:", cloudResponse);
+
+            User.profile.resume = cloudResponse.secure_url;
+          User.profile.resumeOriginalName = file.originalname;
         }
 
         await User.save();
@@ -208,6 +233,7 @@ const updateProfile = async (req, res) => {
         });
     }
 };
+
 module.exports={
     registerUser,
     loginUser,
