@@ -9,6 +9,9 @@ import Jobs from './components/Jobs'
 import Browse from './components/Browse'
 import Profile from './components/Profile'
 import JobDescription from './components/JobDescription'
+import Companies from './components/admin/Companies'
+import CreateCompany from './components/admin/CreateCompany'
+import CompanySetup from './components/admin/CompanySetup'
 
 
 const appRouter=createBrowserRouter([
@@ -38,7 +41,26 @@ element:<JobDescription/>
    {
     path:"/profile",
     element:<Profile/>
-  }
+  },
+
+  // for admin sides
+{
+  path:"/admin/companies",
+  element:<Companies/>
+},
+{
+  path:"/admin/companies/:id",
+  element:<CompanySetup/>
+},
+{
+  path:"/admin/createCompany",
+  element:<CreateCompany/>
+},
+{
+  path:"/admin/jobs",
+  element:<Jobs/>
+}
+
 ])
 function App() {
 
