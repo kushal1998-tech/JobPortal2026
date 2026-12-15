@@ -100,7 +100,17 @@ const getApplicants=async(req,res)=>{
     try{
 const jobId=req.params.id
 
-const Job=await job.findById(jobId).populate('applications').populate({path:'createdBy'})
+const Job = await job.findById(jobId)
+    .populate({
+        path: 'applications',
+        populate: {
+            path: 'applicant',
+            select: 'fullName email phoneNumber profile'
+        }
+    })
+    .populate({
+        path: 'createdBy'
+    })
 
 if(!Job){
     return res.status(404).json({message:"job not found ",success:false})
