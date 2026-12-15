@@ -6,7 +6,7 @@ const route = express.Router();
 route.post("/registerJob",isAuthenticated,jobControllers.createJob)
 route.get("/getAllJobs",isAuthenticated,jobControllers.getAllJobs)
 route.get("/getJob/:id",isAuthenticated,jobControllers.getJob)
-route.get("/getAdminJobs/:id",isAuthenticated,jobControllers.getAdminJobs)
+route.get("/getAdminJobs",isAuthenticated,jobControllers.getAdminJobs)
 route.post("/updateJobs/:id",isAuthenticated,jobControllers.updateJob)
 route.delete("/deleteJob/:id",isAuthenticated,jobControllers.deleteJob);
 

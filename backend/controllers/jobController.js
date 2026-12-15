@@ -3,53 +3,82 @@ const Company = require('../models/CompanyModel');
 
 
 
-const createJob=async(req,res)=>{
-    try{
 
-        const {title,description,location,sallary, position,jobType,skillsRequired,company}=req.body;
-      const  companyId=await Company.findOne({_id:company});
-        const userId=req.id;
+const createJob = async (req, res) => {
+    try {
 
-        if(!title || !description || !location || !sallary || !position || !jobType || !skillsRequired || !company){
+        const {
+            title,
+            description,
+            location,
+            salary,
+            position,
+            jobType,
+            skillsRequired,
+            company
+        } = req.body;
+
+        const userId = req.id;
+
+        // Check all required fields
+        if (
+            !title ||
+            !description ||
+            !location ||
+            !salary ||
+            !position ||
+            !jobType ||
+            !skillsRequired ||
+            !company
+        ) {
             return res.status(400).json({
-                message:"All fields are required",
-                success:false
-            })
+                message: "All fields are required",
+                success: false
+            });
         }
 
-        const existingCompany=await Company.findOne({_id:company,userId:userId});
-        if(!existingCompany){
+        // Check company ownership
+        const existingCompany = await Company.findOne({
+            _id: company,
+            userId: userId
+        });
+
+        if (!existingCompany) {
             return res.status(400).json({
-                message:"Company not found",
-                success:false
-            })
+                message: "Company not found",
+                success: false
+            });
         }
 
-        const newJob=await Job.create({
-            title:title,
-            description:description,
-            location:location,
-            sallary:sallary,
-            position:position,
-            jobType:jobType,
-            skillsRequired:skillsRequired,
-            company:companyId,
-            createdBy:userId
-        })
+        // Create new job
+        const newJob = await Job.create({
+            title,
+            description,
+            location,
+            salary,
+            position,
+            jobType,
+            skillsRequired,
+            company: existingCompany._id,
+            createdBy: userId
+        });
 
-        newJob.save();
         return res.status(201).json({
-            message:"Job created successfully",
-            job:newJob,
-            success:true
-        })
-
+            message: "Job created successfully",
+            job: newJob,
+            success: true
+        });
 
     }
-    catch(err){
-        console.log(err);
+    catch (err) {
+        console.log("Create Job Error:", err);
+
+        return res.status(500).json({
+            message: err.message || "Internal Server Error",
+            success: false
+        });
     }
-}
+};
 
 const getAllJobs=async(req,res)=>{
     try{
@@ -183,7 +212,7 @@ const updateJob=async(req,res)=>{
 
         return res.status(200).json({
             message:"jobs founded.",
-            Job:adminJobs,
+            job:adminJobs,
             success:true
         })
     }
