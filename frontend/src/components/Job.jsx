@@ -38,7 +38,7 @@ const Job = ({job}) => {
             <div className='flex items-center gap-3 my-4'>
 
                 <Avatar>
-                    <AvatarImage src="https://st2.depositphotos.com/3591429/5246/i/450/depositphotos_52467319-stock-photo-business-people-working-in-office.jpg" />
+                    <AvatarImage src={job?.company?.logo || 'https://st2.depositphotos.com/3591429/5246/i/450/depositphotos_52467319-stock-photo-business-people-working-in-office.jpg'} />
                 </Avatar>
 
                 <div>
