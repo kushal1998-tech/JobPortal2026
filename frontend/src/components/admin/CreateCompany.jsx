@@ -30,10 +30,10 @@ const res=await axios.post(`${Company_Api_End_Point}/companyRegister`,{
 
 if(res?.data?.success){
     dispatch(setSingleCompany(res.data?.company))
-    console.log("Company registered successfully:", res.data?.company);
+   
     toast.success(res.data.message)
     const companyId=res.data?.company?._id
-    console.log("Company ID:", companyId);
+  
     navigate(`/admin/companies/${companyId}`)
 }
 
