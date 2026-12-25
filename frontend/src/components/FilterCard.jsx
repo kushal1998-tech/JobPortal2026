@@ -1,11 +1,12 @@
 
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { RadioGroup, RadioGroupItem } from './ui/radio-group'
 import { Label } from './ui/label'
+import { useDispatch } from 'react-redux';
+import { setSearchQuery } from '../reduxsetup/jobSlice';
 
-const FilterCard = () => {
 
-    const filterJobData = [
+ const filterJobData = [
         {
             FilterType: "location",
             arr: ["hydrabad", "delhi", "banglore", "indore", "Bhopal", "Noida"]
@@ -20,36 +21,56 @@ const FilterCard = () => {
         },
     ]
 
+const FilterCard = () => {
+
+    const [selectedValue, setSelectedValue] = useState("");
+
+    const dispatch = useDispatch();
+
+    const changeHandler = (value) => {
+        setSelectedValue(value)
+    }
+
+    useEffect(() => {
+        console.log("Selected Value:", selectedValue);
+        dispatch(setSearchQuery(selectedValue))
+
+    }, [selectedValue, dispatch])
+
     return (
         <div className='w-full bg-white p-3 rounded-md'>
             <h1 className='font-bold text-lg'>Filter Jobs</h1>
             <hr className='mt-3' />
 
-            <RadioGroup>
-                {
-                    filterJobData.map((item, index) => (
-                        <div key={index}>
-                            <h1>{item.FilterType}</h1>
+            {
+                filterJobData.map((item, index) => (
+                    <div key={index} className='my-4'>
 
+                        <h1>{item.FilterType}</h1>
+
+                        <RadioGroup
+                            value={selectedValue}
+                            onValueChange={changeHandler}
+                        >
                             {
-                                item.arr.map((data, index) => {
-                                    const id = `${item.FilterType}-${index}`
-
+                                item.arr.map((data, idx) => {
+                                    const id = `${item.FilterType}-${idx}`
+                                    console.log(`Radio Button ID: ${id}`);
                                     return (
-                                        <div className='flex items-center space-x-2 m-2'>
+                                        <div key={id} className='flex items-center space-x-2 m-2'>
 
-                                            <RadioGroupItem value={data}  />
+                                            <RadioGroupItem value={data} id={id} />
 
-                                            <Label >{data}</Label>
+                                            <Label htmlFor={id}>{data}</Label>
 
                                         </div>
                                     )
                                 })
                             }
-                        </div>
-                    ))
-                }
-            </RadioGroup>
+                        </RadioGroup>
+                    </div>
+                ))
+            }
         </div>
     )
 }
