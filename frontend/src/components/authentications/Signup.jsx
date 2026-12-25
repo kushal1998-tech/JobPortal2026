@@ -24,7 +24,7 @@ const Signup = () => {
         file: ""
     })
 
-    const { loading } = useSelector((state) => state.auth)
+    const { loading,user } = useSelector((state) => state.auth)
     const dispatch = useDispatch()
 
     const navigate = useNavigate()
@@ -86,6 +86,12 @@ const Signup = () => {
             dispatch(setLoading(false))
         }
     }
+     useEffect(() => {
+        if (user) {
+            navigate('/')
+        }
+
+    }, [user, navigate])
 
     return (
         <div>

@@ -23,7 +23,7 @@ const Login = () => {
         role: ""
     })
 
-    const { loading } = useSelector((state) => state.auth)
+    const { loading,user } = useSelector((state) => state.auth)
 
     const navigate = useNavigate()
     const dispatch = useDispatch()
@@ -69,6 +69,13 @@ console.log(setUser(res.data.user))
             dispatch(setLoading(false))
         }
     }
+
+    useEffect(() => {
+        if (user) {
+            navigate('/')
+        }
+
+    }, [user, navigate])
 
     return (
         <div>
