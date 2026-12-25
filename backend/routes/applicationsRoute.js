@@ -7,7 +7,7 @@ const applicationController=require('../controllers/applicationController')
 
 
 route.get("/apply/:id",isAuthenticated,applicationController.applyJob)
-route.get("/getAppliedJobs/:id",isAuthenticated,applicationController.getAppliedJobs);
+route.get("/getAppliedJobs",isAuthenticated,applicationController.getAppliedJobs);
 route.get("/getApplicants/:id",isAuthenticated,applicationController.getApplicants);
 route.post("/updateStatus/:id",isAuthenticated,applicationController.updateStatus)
 
