@@ -7,10 +7,15 @@ import { Contact, Mail, Pen } from 'lucide-react'
 import { Badge } from './ui/badge'
 import { Label } from './ui/label'
 import AppliedJobs from './AppliedJobs'
+
+
 import UpdateProfilePage from './UpdateProfilePage'
 import { useSelector } from 'react-redux'
+import useGetAppliedJobs from '../hooks/useGetAppliedJob'
 
 const Profile = () => {
+    useGetAppliedJobs()
+    console.log(useGetAppliedJobs)
 
     const [open, setOpen] = useState(false)
 

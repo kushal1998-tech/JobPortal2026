@@ -1,12 +1,15 @@
+
 import { createSlice } from '@reduxjs/toolkit'
 
 const jobSlice = createSlice({
     name: 'job',
     initialState: {
         jobs: [],
-        allAdminJobs:[],
+        allAdminJobs: [],
         singleJob: null,
-        searchJobByText:"",
+        searchJobByText: "",
+        allAppliedJobs: [],
+        searchQuery: "",
     },
     reducers: {
         setAllJobs: (state, action) => {
@@ -15,15 +18,21 @@ const jobSlice = createSlice({
         setSingleJob: (state, action) => {
             state.singleJob = action.payload
         },
-        setAllAdminJobs:(state,action)=>{
-            state.allAdminJobs=action.payload
+        setAllAdminJobs: (state, action) => {
+            state.allAdminJobs = action.payload
         },
-        setSearchJobByText:(state,action)=>{
-            state.searchJobByText=action.payload
+        setSearchJobByText: (state, action) => {
+            state.searchJobByText = action.payload
+        },
+        setAllAppliedJobs: (state, action) => {
+            state.allAppliedJobs = action.payload
+        },
+        setSearchQuery: (state, action) => {
+            state.searchQuery = action.payload
         }
     }
 })
 
-export const { setAllJobs, setAllAdminJobs,setSingleJob,setSearchJobByText } = jobSlice.actions
+export const { setAllJobs, setAllAdminJobs, setSingleJob, setSearchJobByText, setAllAppliedJobs, setSearchQuery } = jobSlice.actions
 
 export default jobSlice.reducer
