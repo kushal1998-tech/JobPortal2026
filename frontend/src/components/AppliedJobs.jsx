@@ -2,8 +2,12 @@
 import React from 'react'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
 import { Badge } from './ui/badge'
+import { useSelector } from 'react-redux'
 
 const AppliedJobs = () => {
+const {allAppliedJobs}=useSelector(store=>store.job)
+console.log(allAppliedJobs)
+
   return (
     <div className='bg-white border border-gray-200 rounded-xl shadow-sm p-5 my-5'>
 
@@ -27,24 +31,24 @@ const AppliedJobs = () => {
 
             <TableBody>
                 {
-                    [1, 2, 3].map((item, index) => (
+                    allAppliedJobs.length<=0? <span> You have not applied job yet </span> : allAppliedJobs.map((item, index) => (
                         <TableRow key={index} className='hover:bg-gray-50 transition-colors'>
 
                             <TableCell className='text-gray-600'>
-                                02/11/2026
+                                {item?.createdAt}
                             </TableCell>
 
                             <TableCell className='font-medium text-gray-800'>
-                                FrontEnd Developer
+                               {item?.job?.title}
                             </TableCell>
 
                             <TableCell className='text-gray-600'>
-                                Google
+                            {item?.job?.company?.companyName}
                             </TableCell>
 
                             <TableCell className='text-right'>
                                 <Badge className='bg-green-100 text-green-700 hover:bg-green-100'>
-                                    Selected
+                                    {item?.status}
                                 </Badge>
                             </TableCell>
 
