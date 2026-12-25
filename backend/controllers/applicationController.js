@@ -3,6 +3,7 @@ const user = require("../models/userModel")
 const job=require("../models/JobModel")
 
 
+
 const applyJob=async(req,res)=>{
 
     try{
@@ -70,7 +71,8 @@ const getAppliedJobs=async(req,res)=>{
 
         const applications=await application.find({applicant:userId})
         .sort({createdAt:-1})
-        .populate({path:"job"})
+        .populate({path:"job"}).
+        populate({path:"job",populate:{path:"company"}})
         
 
         if(applications.length===0){
@@ -83,7 +85,8 @@ const getAppliedJobs=async(req,res)=>{
         return res.status(200).json({
             message:"all applied  jobs fetched successfully",
             success:true,
-            application:applications
+            application:applications,
+            id:userId
         })
 
     }
@@ -111,6 +114,11 @@ const Job = await job.findById(jobId)
     .populate({
         path: 'createdBy'
     })
+    .populate({
+        path: 'company'
+    })
+
+
 
 if(!Job){
     return res.status(404).json({message:"job not found ",success:false})
