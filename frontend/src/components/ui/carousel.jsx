@@ -2,6 +2,7 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
 import useEmblaCarousel from "embla-carousel-react";
+import { useEffect } from "react";
 import { Button } from "./button";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
@@ -64,12 +65,12 @@ function Carousel({
     [scrollPrev, scrollNext]
   )
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!api || !setApi) return
     setApi(api)
   }, [api, setApi])
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!api) return
     onSelect(api)
     api.on("reInit", onSelect)
