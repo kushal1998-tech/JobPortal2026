@@ -129,13 +129,15 @@ const loginUser = async (req, res) => {
 
         return res.status(200).cookie('token', token, {
             httpOnly: true,
-            maxAge: 24 * 60 * 60 * 1000,
-            sameSite: 'strict'
+            secure: true,
+            sameSite: 'none',
+            maxAge: 24 * 60 * 60 * 1000
         }).json({
             message: `User logged in successfully ${User.fullName}`,
-           user: User,
+            user: User,
             success: true
         });
+
     } catch (err) {
         console.log(err);
         return res.status(500).json({
@@ -144,6 +146,7 @@ const loginUser = async (req, res) => {
         });
     }
 };
+
 
 const logout = async (req, res) => {
     try {
