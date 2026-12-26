@@ -20,7 +20,7 @@ app.use(cookieParser());
 
 const allowedOrigins = [
     'http://localhost:5173',
-    'https://job-portal2026.vercel.app' // Trailing slash (/) nahi lagana hai
+    'https://job-portal2026-1.vercel.app' // Trailing slash (/) nahi lagana hai
 ];
 
 const corsOptions = {
