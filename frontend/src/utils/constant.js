@@ -1,4 +1,4 @@
-const BASE_URL = "https://jobportal2026-1.onrender.com";
+const BASE_URL = "https://jobportal2026.onrender.com";
 
 const Api_User_End_Point = `${BASE_URL}/userApi`;
 const Api_Job_End_Point = `${BASE_URL}/jobApi`;
