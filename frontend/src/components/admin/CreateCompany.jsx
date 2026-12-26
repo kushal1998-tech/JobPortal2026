@@ -4,7 +4,7 @@ import { Label } from '../ui/label'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react';
+import {  useEffect } from 'react';
 import axios from 'axios'
 import {  Company_Api_End_Point } from '../../utils/constant'
 import { useDispatch } from 'react-redux'
