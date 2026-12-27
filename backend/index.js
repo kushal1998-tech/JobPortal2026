@@ -18,7 +18,7 @@ const port = process.env.PORT || 3000;
 // Allowed Frontend URLs
 const allowedOrigins = [
     'http://localhost:5173',
-    'https://netlify.app',
+    'https://jobportal2027.netlify.app',
     'https://jobportal2026.onrender.com'
 ];
 
