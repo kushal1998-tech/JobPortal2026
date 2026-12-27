@@ -18,7 +18,8 @@ const port = process.env.PORT || 3000;
 // Allowed Frontend URLs
 const allowedOrigins = [
     'http://localhost:5173',
-    'https://job-portal2026.vercel.app'
+    'https://netlify.app',
+    'https://jobportal2026.onrender.com'
 ];
 
 // CORS Configuration
